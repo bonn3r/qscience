@@ -2,7 +2,7 @@
 
 Personal website dedicated to theoretical physics, research, and science communication.
 
-[Q-Science](https://bonn3r.github.io/qscience) é o meu site pessoal para divulgar trabalhos acadêmicos em geral e divulgação científica. O site foi construído com base no modelo [Editorial](https://html5up.net/editorial), [Halcyonic](https://html5up.net/halcyonic) e [Verti](https://html5up.net/verti) do criador [HTML5 UP](https://html5up.net), eu optei por não usar soluções como [Hugo](https://gohugo.io/documentation/) ou similares para brincar com programação HTML, CSS e JavaScript.
+[Q-Science](https://bonn3r.github.io/qscience) é o meu site pessoal que funciona como portifólio e organizador gera. O site foi construído com utilizando o método "vibe coder". Optei por não usar soluções como [Hugo](https://gohugo.io/documentation/) ou similares para brincar com programação HTML, CSS e JavaScript.
 
 Eu estruturei o site de maneira que a página inicial identifica o idioma do seu navegador e direciona para o idioma equivalente. Até o momento eu só escrevo em inglês e português. No futuro, caso escreva em algum outro idioma (ou as IA traduzam para mim), eu desponibilizarei o máximo possível.
 
