@@ -1,0 +1,500 @@
+/*
+Criado em: 29/06/2026
+Última atualização: 19/12/2026
+Autor: Jimi
+Código: modules.css - Blocos de listagem e seções (.mini-posts, .features, .posts e alternador Lista/Grade)
+Versão: 3.0 (absorve modules.css + seletor Lista/Grade de rightbar.css)
+*/
+
+/* ======================================================================= */
+/* MINI POSTS (Sidebar)                                                    */
+/* ======================================================================= */
+
+.mini-posts article {
+  border-top: 1px solid var(--border-color);
+  margin-top: 2em;
+  padding-top: 2em;
+}
+
+.mini-posts article .image {
+  display: block;
+  margin: 0 0 1.25em 0;
+}
+
+.mini-posts article .image img {
+  display: block;
+  width: 100%;
+}
+
+.mini-posts article:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ======================================================================= */
+/* FEATURES                                                                */
+/* ======================================================================= */
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 2em -3em;
+  width: calc(100% + 3em);
+}
+
+.features article {
+  align-items: center;
+  display: flex;
+  margin: 0 0 3em 3em;
+  position: relative;
+  width: calc(50% - 3em);
+}
+
+.features article:nth-child(2n - 1) {
+  margin-right: 1.5em;
+}
+
+.features article:nth-child(2n) {
+  margin-left: 1.5em;
+}
+
+.features article:nth-last-child(1),
+.features article:nth-last-child(2) {
+  margin-bottom: 0;
+}
+
+.features article .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10em;
+  width: 10em;
+  margin: 0 2em 0 0;
+  flex-shrink: 0;
+  flex-grow: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Moldura em losango (borda reta de 1px/2px) */
+.features article .icon::after {
+  transform: rotate(45deg);
+  border-radius: var(--radius-none);
+  border: 1px solid var(--border-color);
+  content: "";
+  display: block;
+  height: 7em;
+  left: 50%;
+  margin: -3.5em 0 0 -3.5em;
+  position: absolute;
+  top: 50%;
+  width: 7em;
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+
+.features article:hover .icon::after {
+  border-color: var(--color-primary);
+}
+
+.features article .icon img {
+  display: block;
+  width: 7em;
+  height: 7em;
+  object-fit: contain;
+  z-index: 1;
+  transition: transform 0.25s ease;
+  transform: rotate(var(--rot, 0deg));
+}
+
+.features article:hover .icon img {
+  transform: rotate(var(--rot, 0deg)) scale(1.08);
+}
+
+.features article .content {
+  flex-grow: 1;
+  flex-shrink: 1;
+  width: 100%;
+}
+
+.features article .content > :last-child {
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 980px) {
+  .features {
+    margin: 0 0 2em 0;
+    width: 100%;
+  }
+
+  .features article {
+    margin: 0 0 3em 0;
+    width: 100%;
+  }
+
+  .features article:nth-child(2n - 1) {
+    margin-right: 0;
+  }
+
+  .features article:nth-child(2n) {
+    margin-left: 0;
+  }
+
+  .features article:nth-last-child(1),
+  .features article:nth-last-child(2) {
+    margin-bottom: 3em;
+  }
+
+  .features article:last-child {
+    margin-bottom: 0;
+  }
+
+  .features article .icon {
+    height: 8em;
+    width: 8em;
+  }
+
+  .features article .icon::after {
+    height: 6em;
+    margin: -3em 0 0 -3em;
+    width: 6em;
+  }
+
+  .features article .icon img {
+    width: 6em;
+    height: 6em;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .features article {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .features article .icon {
+    height: 9em;
+    width: 9em;
+    margin: 0 0 1.5em 0;
+  }
+
+  .features article .icon::after {
+    height: 6.5em;
+    width: 6.5em;
+    margin: -3.25em 0 0 -3.25em;
+  }
+
+  .features article .icon img {
+    width: 6.5em;
+    height: 6.5em;
+  }
+}
+
+/* ======================================================================= */
+/* POSTS (Grade editorial clássica)                                        */
+/* ======================================================================= */
+
+.posts {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 2em -6em;
+  width: calc(100% + 6em);
+}
+
+.posts article {
+  flex-grow: 0;
+  flex-shrink: 1;
+  margin: 0 0 6em 6em;
+  position: relative;
+  width: calc(33.33333% - 6em);
+}
+
+.posts article:before {
+  background: var(--border-color);
+  content: "";
+  display: block;
+  height: calc(100% + 6em);
+  left: -3em;
+  position: absolute;
+  top: 0;
+  width: 1px;
+}
+
+.posts article:after {
+  background: var(--border-color);
+  bottom: -3em;
+  content: "";
+  display: block;
+  height: 1px;
+  position: absolute;
+  right: 0;
+  width: calc(100% + 6em);
+}
+
+.posts article > :last-child {
+  margin-bottom: 0;
+}
+
+.posts article .image {
+  display: block;
+  margin: 0 0 1.75em 0;
+}
+
+.posts article .image img {
+  display: block;
+  width: 100%;
+}
+
+@media screen and (min-width: 1681px) {
+  .posts article:nth-child(3n + 1):before {
+    display: none;
+  }
+
+  .posts article:nth-child(3n + 1):after {
+    width: 100%;
+  }
+
+  .posts article:nth-last-child(1),
+  .posts article:nth-last-child(2),
+  .posts article:nth-last-child(3) {
+    margin-bottom: 0;
+  }
+
+  .posts article:nth-last-child(1):before,
+  .posts article:nth-last-child(2):before,
+  .posts article:nth-last-child(3):before {
+    height: 100%;
+  }
+
+  .posts article:nth-last-child(1):after,
+  .posts article:nth-last-child(2):after,
+  .posts article:nth-last-child(3):after {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 1680px) {
+  .posts article {
+    width: calc(50% - 6em);
+  }
+
+  .posts article:nth-last-child(3) {
+    margin-bottom: 6em;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 1680px) {
+  .posts article:nth-child(2n + 1):before {
+    display: none;
+  }
+
+  .posts article:nth-child(2n + 1):after {
+    width: 100%;
+  }
+
+  .posts article:nth-last-child(1),
+  .posts article:nth-last-child(2) {
+    margin-bottom: 0;
+  }
+
+  .posts article:nth-last-child(1):before,
+  .posts article:nth-last-child(2):before {
+    height: 100%;
+  }
+
+  .posts article:nth-last-child(1):after,
+  .posts article:nth-last-child(2):after {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 736px) {
+  .posts {
+    margin: 0 0 2em -4.5em;
+    width: calc(100% + 4.5em);
+  }
+
+  .posts article {
+    margin: 0 0 4.5em 4.5em;
+    width: calc(50% - 4.5em);
+  }
+
+  .posts article:before {
+    height: calc(100% + 4.5em);
+    left: -2.25em;
+  }
+
+  .posts article:after {
+    bottom: -2.25em;
+    width: calc(100% + 4.5em);
+  }
+
+  .posts article:nth-last-child(3) {
+    margin-bottom: 4.5em;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .posts {
+    margin: 0 0 2em 0;
+    width: 100%;
+  }
+
+  .posts article {
+    margin: 0 0 4.5em 0;
+    width: 100%;
+  }
+
+  .posts article:before {
+    display: none;
+  }
+
+  .posts article:after {
+    width: 100%;
+  }
+
+  .posts article:last-child {
+    margin-bottom: 0;
+  }
+
+  .posts article:last-child:after {
+    display: none;
+  }
+}
+
+/* ======================================================================= */
+/* SELETOR DESLIZANTE (LISTA / GRADE)                                      */
+/* ======================================================================= */
+
+.view-toggle-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 2rem;
+}
+
+.toggle-slider {
+  display: inline-flex;
+  position: relative;
+  background-color: var(--bg-slider);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-none);
+  padding: 3px;
+  cursor: pointer;
+  min-width: 180px;
+  user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.toggle-highlight {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-none);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.toggle-slider.grid-active .toggle-highlight {
+  transform: translateX(100%);
+}
+
+.toggle-label {
+  flex: 1;
+  text-align: center;
+  padding: 5px 14px;
+  z-index: 2;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.toggle-label.active {
+  color: var(--color-primary-text);
+}
+
+.toggle-label i {
+  margin-right: 6px;
+}
+
+/* ======================================================================= */
+/* CONTAINER DE POSTS – MODO LISTA E MODO GRADE                            */
+/* ======================================================================= */
+
+/* Modo Lista */
+.posts-container.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.posts-container.list-view .post-item {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+  padding-left: 1em;
+}
+
+/* Modo Grade */
+.posts-container.grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+.posts-container.grid-view .post-item {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-grade);
+  border-radius: var(--radius-none);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.posts-container.grid-view .post-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+}
+
+.posts-container.grid-view .post-description {
+  display: none;
+  margin-top: 1em;
+  margin-bottom: 0.75em;
+  color: var(--text-body);
+}
+
+.posts-container.grid-view .post-item:hover .post-description {
+  display: block;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+  font-size: 0.9rem;
+  color: var(--text-body);
+}
+
+@media screen and (max-width: 480px) {
+  .toggle-slider {
+    min-width: 140px;
+  }
+
+  .toggle-label {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .posts-container.grid-view {
+    grid-template-columns: 1fr;
+  }
+
+  .posts-container.grid-view .post-description {
+    display: block;
+  }
+}

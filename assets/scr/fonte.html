@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<!--
+Criado em: 28/06/2026
+Atualizado em: 19/12/2026
+Autor: Jimi
+Arquivo: Fonte - Página de base
+Versão: 4.0
+-->
+<html lang="pt-BR">
+<head>
+    <title>Teste de Layout | Q-Science</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="icon" href="/qscience/assets/images/logos/blackcat.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="/qscience/assets/codes/css/main.css" />
+
+    <!-- MathJax -->
+    <script src="/qscience/assets/codes/js/mathjax_config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+
+<body class="is-preload">
+
+    <!-- Sidebar (carregada via sidebar.js) -->
+    <div id="sidebar" class="inactive"></div>
+
+    <!-- Controles flutuantes: Tema, Idioma e Índice -->
+    <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-top">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema">
+                <img src="/qscience/assets/images/logos/sun.svg"
+                     data-light-src="/qscience/assets/images/logos/moon.svg"
+                     data-dark-src="/qscience/assets/images/logos/sun.svg"
+                     alt="Alternar tema"
+                     class="theme-img"
+                     id="themeIcon" />
+            </button>
+
+            <button class="lang-dropdown-btn" id="langDropdownBtn" type="button" aria-haspopup="true" aria-expanded="false">
+                BR
+            </button>
+        </div>
+
+        <!-- Gaveta de idiomas -->
+        <ul class="lang-dropdown-menu" id="langDropdownMenu" role="menu">
+            <li role="none">
+                <a href="/qscience/br/index.html" role="menuitem" class="active-lang">Português</a>
+            </li>
+            <li role="none">
+                <a href="/qscience/en/index.html" role="menuitem">English</a>
+            </li>
+        </ul>
+
+        <!-- Botão Índice -->
+        <button id="toc-toggle" type="button" aria-label="Índice da página" class="btn-icone" title="Seções da página">
+            <span class="toc-btn-text">Índice</span>
+            <img src="/qscience/assets/images/logos/lista.svg"
+                 data-light-src="/qscience/assets/images/logos/lista.svg"
+                 data-dark-src="/qscience/assets/images/logos/lista_dark.svg"
+                 alt="Ícone de lista" />
+        </button>
+
+        <!-- Painel de índice -->
+        <nav id="toc-panel" aria-label="Índice da página">
+            <ul>
+                <li><a href="#banner">01. Início / Banner</a></li>
+                <li><a href="#sec-tipografia">02. Tipografia &amp; MathJax</a></li>
+                <li><a href="#sec-features">03. Áreas (Features)</a></li>
+                <li><a href="#sec-lista-grade">04. Lista / Grade</a></li>
+                <li><a href="#sec-gavetas">05. Artigos &amp; Gavetas</a></li>
+                <li><a href="#sec-elementos">06. Tabelas &amp; Formulário</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main -->
+    <div id="main">
+        <div class="inner">
+
+            <!-- Cabeçalho -->
+            <header id="header">
+                <span class="logo">
+                    <a href="" onclick="window.location.reload(); return false;" aria-label="Recarregar página atual">
+                        <img src="/qscience/assets/images/logos/whitecat.svg" alt="Gato logomarca do site" class="pixelated" />
+                    </a>
+                </span>
+
+                <ul class="icons">
+                    <li>
+                        <button id="topbtn" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+                            <img src="/qscience/assets/images/logos/topo.svg"
+                                 data-light-src="/qscience/assets/images/logos/topo.svg"
+                                 data-dark-src="/qscience/assets/images/logos/topo_dark.svg"
+                                 alt="Voltar ao topo" />
+                        </button>
+                    </li>
+
+                    <li>
+                        <a href="/qscience/br/arxiv.html" class="icon brands" title="Arxiv">
+                            <img src="/qscience/assets/images/logos/arxiv.svg"
+                                 data-light-src="/qscience/assets/images/logos/arxiv.svg"
+                                 data-dark-src="/qscience/assets/images/logos/arxiv_dark.svg"
+                                 alt="arXiv"
+                                 style="vertical-align:middle;" />
+                            <span class="label">arXiv</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://github.com/bonn3r" target="_blank" rel="noopener noreferrer" class="icon brands" title="Meu Github">
+                            <img src="/qscience/assets/images/logos/github.svg"
+                                 data-light-src="/qscience/assets/images/logos/github.svg"
+                                 data-dark-src="/qscience/assets/images/logos/github_dark.svg"
+                                 alt="GitHub"
+                                 style="vertical-align:middle;" />
+                            <span class="label">GitHub</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="http://lattes.cnpq.br/3294938329763314" target="_blank" rel="noopener noreferrer" class="icon brands" title="Currículo Lattes">
+                            <img src="/qscience/assets/images/logos/lattes.svg"
+                                 data-light-src="/qscience/assets/images/logos/lattes.svg"
+                                 data-dark-src="/qscience/assets/images/logos/lattes_dark.svg"
+                                 alt="Lattes"
+                                 style="vertical-align:middle;" />
+                            <span class="label">Lattes</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://linkedin.com/in/bonn3r" target="_blank" rel="noopener noreferrer" class="icon brands" title="Meu Linkedin">
+                            <img src="/qscience/assets/images/logos/linkedin.svg"
+                                 data-light-src="/qscience/assets/images/logos/linkedin.svg"
+                                 data-dark-src="/qscience/assets/images/logos/linkedin_dark.svg"
+                                 alt="LinkedIn"
+                                 style="vertical-align:middle;" />
+                            <span class="label">LinkedIn</span>
+                        </a>
+                    </li>
+                </ul>
+            </header>
+
+            <!-- 01. Banner -->
+            <section id="banner">
+                <div class="content">
+                    <header>
+                        <h1>Q-Science<br>Física &amp; Dados</h1>
+                        <p>Página de testes // Terminal v3</p>
+                    </header>
+                    <p class="paragrafo">
+                        Este é um bloco de texto genérico para avaliar o ritmo de leitura, o espaçamento entre linhas e o recuo de parágrafo usando a fonte IBM Plex Mono tanto no modo escuro quanto no modo claro.
+                    </p>
+                    <ul class="actions">
+                        <li><a href="#sec-tipografia" class="button primary">Explorar</a></li>
+                        <li><a href="#sec-gavetas" class="button">Publicações</a></li>
+                    </ul>
+                </div>
+                <span class="image object">
+                    <img src="https://placehold.co/600x400/080808/7ae07a?text=Q-SCIENCE" alt="Imagem de teste" class="pixelated" />
+                </span>
+            </section>
+
+            <!-- 02. Tipografia, Código e MathJax -->
+            <section id="sec-tipografia">
+                <header class="major">
+                    <h2>02. Tipografia, Código &amp; Equações</h2>
+                </header>
+
+                <p class="paragrafo">
+                    Parágrafo de demonstração contendo um <a href="#">link estilizado</a>, texto em <strong>negrito</strong>, trecho em <em>itálico</em> e código inline <code>python main.py --run</code> para validar o contraste.
+                </p>
+
+                <blockquote>
+                    Bloco de citação de teste para verificar a borda lateral de destaque, o contraste do fundo e o alinhamento do texto interno.
+                </blockquote>
+
+                <h3>Equação de Teste (MathJax)</h3>
+                <p>
+                    Exemplo de equação em destaque no formato de display:
+                    $$\hat{H}_{\text{tot}} |\Psi\rangle\!\rangle = \left( \hat{H}_C \otimes \mathbb{I}_S + \mathbb{I}_C \otimes \hat{H}_S \right) |\Psi\rangle\!\rangle = 0$$
+                </p>
+
+                <h3>Bloco de Código</h3>
+                <pre><code>import numpy as np
+
+def energia_oscilador(omega=1.0, n=0):
+    return omega * (n + 0.5)</code></pre>
+            </section>
+
+            <!-- 03. Features -->
+            <section id="sec-features">
+                <header class="major">
+                    <h2>03. Áreas (Features)</h2>
+                </header>
+                <div class="features">
+                    <article>
+                        <span class="icon">
+                            <img src="https://placehold.co/120x120/080808/7ae07a?text=PW" alt="Ícone 1" />
+                        </span>
+                        <div class="content">
+                            <h3>Teoria Quântica</h3>
+                            <p>Texto curto de exemplo para conferir o alinhamento ao lado da moldura em losango.</p>
+                        </div>
+                    </article>
+                    <article>
+                        <span class="icon">
+                            <img src="https://placehold.co/120x120/080808/7ae07a?text=DS" alt="Ícone 2" />
+                        </span>
+                        <div class="content">
+                            <h3>Ciência de Dados</h3>
+                            <p>Segunda coluna de teste para conferir a quebra responsiva em tablets e celulares.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 04. Alternador Lista / Grade -->
+            <section id="sec-lista-grade">
+                <header class="major">
+                    <h2>04. Notas &amp; Artigos (Lista / Grade)</h2>
+                </header>
+
+                <div class="view-toggle-wrapper">
+                    <div class="toggle-slider list-active" id="viewToggle">
+                        <div class="toggle-highlight"></div>
+                        <span class="toggle-label active" data-view="list"><i class="fas fa-list"></i> Lista</span>
+                        <span class="toggle-label" data-view="grid"><i class="fas fa-th-large"></i> Grade</span>
+                    </div>
+                </div>
+
+                <div class="posts-container list-view">
+                    <article class="post-item">
+                        <span class="marcador">Física</span>
+                        <span class="marcador">LaTeX</span>
+                        <h3>Nota de Estudo 01</h3>
+                        <p class="post-date">19/12/2026</p>
+                        <p class="post-description">Resumo curto da primeira nota para testar a exibição em lista e em grade.</p>
+                        <a href="#" class="button small">Ler nota</a>
+                    </article>
+
+                    <article class="post-item">
+                        <span class="marcador">Python</span>
+                        <span class="marcador">SQL</span>
+                        <h3>Nota de Estudo 02</h3>
+                        <p class="post-date">10/12/2026</p>
+                        <p class="post-description">Resumo curto da segunda nota para testar o espaçamento entre cards.</p>
+                        <a href="#" class="button small">Ler nota</a>
+                    </article>
+
+                    <article class="post-item">
+                        <span class="marcador">Eletrodinâmica</span>
+                        <h3>Nota de Estudo 03</h3>
+                        <p class="post-date">01/12/2026</p>
+                        <p class="post-description">Resumo curto da terceira nota para validar o grid automático.</p>
+                        <a href="#" class="button small">Ler nota</a>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 05. Card com Gavetas -->
+            <section id="sec-gavetas">
+                <header class="major">
+                    <h2>05. Cards com Gavetas (Drawers)</h2>
+                </header>
+
+                <div class="box article-card">
+                    <span class="up-date">ATUALIZADO: 12/2026</span>
+                    <h3>Artigo de Exemplo para Teste de Gavetas</h3>
+                    <p><strong>Autores:</strong> Jimi et al. — <em>Q-Science Archive</em></p>
+
+                    <div class="card-actions">
+                        <a href="#" class="button small drawer-toggle" data-target="resumo-1">Resumo</a>
+                        <a href="#" class="button small drawer-toggle" data-target="bibtex-1">BibTeX</a>
+                        <a href="#" class="button small primary">PDF</a>
+                    </div>
+
+                    <div id="drawer-resumo-1" class="drawer">
+                        <div class="drawer-content">
+                            <p>Texto de resumo dentro da gaveta para testar a animação de abertura e fechamento.</p>
+                            <div class="drawer-buttons">
+                                <button type="button" class="button small drawer-close" data-target="resumo-1">Fechar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="drawer-bibtex-1" class="drawer">
+                        <div class="drawer-content">
+                            <pre class="bibtex-content">@article{jimi2026qscience,
+    author  = {Melo, Willian Bonner},
+    title   = {Artigo de Exemplo},
+    journal = {Q-Science Archive},
+    year    = {2026}
+}</pre>
+                            <div class="drawer-buttons">
+                                <button type="button" class="button small drawer-copy" data-target="bibtex-1">Copiar</button>
+                                <button type="button" class="button small drawer-close" data-target="bibtex-1">Fechar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 06. Tabelas, Botões e Formulário -->
+            <section id="sec-elementos">
+                <header class="major">
+                    <h2>06. Tabelas, Botões &amp; Formulário</h2>
+                </header>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Arquivo</th>
+                                <th>Função</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>theme.css</code></td>
+                                <td>Variáveis de tema e fontes</td>
+                                <td>OK</td>
+                            </tr>
+                            <tr>
+                                <td><code>layout.css</code></td>
+                                <td>Header, sidebar, menu e controles</td>
+                                <td>OK</td>
+                            </tr>
+                            <tr>
+                                <td><code>components.css</code></td>
+                                <td>Botões, formulários, caixas e gavetas</td>
+                                <td>OK</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <ul class="actions">
+                    <li><a href="#" class="button primary">Primary</a></li>
+                    <li><a href="#" class="button">Padrão</a></li>
+                    <li><a href="#" class="button small">Pequeno</a></li>
+                    <li><a href="#" class="button disabled">Desabilitado</a></li>
+                </ul>
+
+                <form method="post" action="#">
+                    <div class="row gtr-uniform">
+                        <div class="col-6 col-12-xsmall">
+                            <label for="demo-name">Nome</label>
+                            <input type="text" name="demo-name" id="demo-name" placeholder="Seu nome" />
+                        </div>
+                        <div class="col-6 col-12-xsmall">
+                            <label for="demo-email">E-mail</label>
+                            <input type="email" name="demo-email" id="demo-email" placeholder="seu@email.com" />
+                        </div>
+                        <div class="col-12">
+                            <label for="demo-category">Assunto</label>
+                            <select name="demo-category" id="demo-category">
+                                <option value="">- Selecione -</option>
+                                <option value="1">Física Teórica</option>
+                                <option value="2">Ciência de Dados</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="demo-message">Mensagem</label>
+                            <textarea name="demo-message" id="demo-message" placeholder="Escreva sua mensagem..." rows="4"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <ul class="actions">
+                                <li><input type="submit" value="Enviar" class="primary" /></li>
+                                <li><input type="reset" value="Limpar" /></li>
+                            </ul>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Footer -->
+            <footer id="footer" style="display: flex; justify-content: center; font-size: 0.8em;">
+                <p class="copyright">&copy; 2026 Jimi.7z. Todos os direitos reservados.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Scripts (Vanilla JS) -->
+    <script src="/qscience/assets/codes/js/sidebar.js"></script>
+    <script src="/qscience/assets/codes/js/ui.js"></script>
+    <script src="/qscience/assets/codes/js/gaveta.js"></script>
+</body>
+</html>

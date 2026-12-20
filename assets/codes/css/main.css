@@ -1,0 +1,16 @@
+/*
+Criado em: 25/07/2026
+Última atualização: 19/12/2026
+Autor: Jimi
+Código: main.css - Ponto de entrada e ordem de importação do CSS
+Versão: 3.0
+*/
+
+@import url("fontawesome-all.min.css");
+@import url("theme.css");
+@import url("base.css");
+@import url("grid.css");
+@import url("layout.css");
+@import url("components.css");
+@import url("modules.css");
+@import url("special.css");

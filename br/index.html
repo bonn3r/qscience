@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--
+Criado em: 28/06/2026
+Atualizado em: 19/12/2026
+Autor: Jimi
+Arquivo: Fonte - Página de base
+Versão: 4.0
+-->
+<html lang="pt-BR">
+<head>
+    <title>Home | Q-Science</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="icon" href="/qscience/assets/images/logos/blackcat.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="/qscience/assets/codes/css/main.css" />
+
+    <!-- MathJax -->
+    <script src="/qscience/assets/codes/js/mathjax_config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+
+<body class="is-preload">
+
+    <!-- Sidebar (carregada via sidebar.js) -->
+    <div id="sidebar" class="inactive"></div>
+
+    <!-- Controles flutuantes: Tema, Idioma e Índice -->
+    <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-top">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema">
+                <img src="/qscience/assets/images/logos/sun.svg"
+                     data-light-src="/qscience/assets/images/logos/moon.svg"
+                     data-dark-src="/qscience/assets/images/logos/sun.svg"
+                     alt="Alternar tema"
+                     class="theme-img"
+                     id="themeIcon" />
+            </button>
+
+            <button class="lang-dropdown-btn" id="langDropdownBtn" type="button" aria-haspopup="true" aria-expanded="false">
+                BR
+            </button>
+        </div>
+
+        <!-- Gaveta de idiomas -->
+        <ul class="lang-dropdown-menu" id="langDropdownMenu" role="menu">
+            <li role="none">
+                <a href="/qscience/br/index.html" role="menuitem" class="active-lang">Português</a>
+            </li>
+            <li role="none">
+                <a href="/qscience/en/index.html" role="menuitem">English</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main -->
+    <div id="main">
+        <div class="inner">
+
+            <!-- Cabeçalho -->
+            <header id="header">
+                <span class="logo">
+                    <a href="" onclick="window.location.reload(); return false;" aria-label="Recarregar página atual">
+                        <img src="/qscience/assets/images/logos/whitecat.svg" alt="Gato logomarca do site" class="pixelated" />
+                    </a>
+                </span>
+
+                <ul class="icons">
+                    <li>
+                        <button id="topbtn" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+                            <img src="/qscience/assets/images/logos/topo.svg"
+                                 data-light-src="/qscience/assets/images/logos/topo.svg"
+                                 data-dark-src="/qscience/assets/images/logos/topo_dark.svg"
+                                 alt="Voltar ao topo" />
+                        </button>
+                    </li>
+
+                    <li>
+                        <a href="/qscience/br/arxiv.html" class="icon brands" title="Arxiv">
+                            <img src="/qscience/assets/images/logos/arxiv.svg"
+                                 data-light-src="/qscience/assets/images/logos/arxiv.svg"
+                                 data-dark-src="/qscience/assets/images/logos/arxiv_dark.svg"
+                                 alt="arXiv"
+                                 style="vertical-align:middle;" />
+                            <span class="label">arXiv</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://github.com/bonn3r" target="_blank" rel="noopener noreferrer" class="icon brands" title="Meu Github">
+                            <img src="/qscience/assets/images/logos/github.svg"
+                                 data-light-src="/qscience/assets/images/logos/github.svg"
+                                 data-dark-src="/qscience/assets/images/logos/github_dark.svg"
+                                 alt="GitHub"
+                                 style="vertical-align:middle;" />
+                            <span class="label">GitHub</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="http://lattes.cnpq.br/3294938329763314" target="_blank" rel="noopener noreferrer" class="icon brands" title="Currículo Lattes">
+                            <img src="/qscience/assets/images/logos/lattes.svg"
+                                 data-light-src="/qscience/assets/images/logos/lattes.svg"
+                                 data-dark-src="/qscience/assets/images/logos/lattes_dark.svg"
+                                 alt="Lattes"
+                                 style="vertical-align:middle;" />
+                            <span class="label">Lattes</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://linkedin.com/in/bonn3r" target="_blank" rel="noopener noreferrer" class="icon brands" title="Meu Linkedin">
+                            <img src="/qscience/assets/images/logos/linkedin.svg"
+                                 data-light-src="/qscience/assets/images/logos/linkedin.svg"
+                                 data-dark-src="/qscience/assets/images/logos/linkedin_dark.svg"
+                                 alt="LinkedIn"
+                                 style="vertical-align:middle;" />
+                            <span class="label">LinkedIn</span>
+                        </a>
+                    </li>
+                </ul>
+            </header>
+
+            <!-- 01. Banner -->
+            <section id="banner">
+                <div class="content">
+                    <header>
+                        <h1 class="pixel-brand" style="font-size: 6em;">Q-Science</h1>
+                        <p>Página de apresentação</p>
+                    </header>
+                    <p class="paragrafo">
+                        Olá visitante! Este site funciona como um portifólio personalizado. Criei este site inspirado pelo professor Derley Alves (autor do site <a href="https://resenhascifi.wordpress.com" target="_blank" rel="noopener noreferrer">Resenha Sci-Fi</a>). Aqui, além coisas do trabalho, escrevo sobre física, alguns ensaios filóficos (talvez?) e outras coisas que acho interessante compartilhar.
+                    </p>
+                </div>
+				<span class="image object">
+                    <img src="/qscience/assets/images/posts/br/colider.png" alt="Imagem de teste" class="pixelated" style="height: 350px; width: 350px;"/>
+                </span>
+            </section>
+			
+			<!-- 02. Features -->
+            <section id="sec-features">
+                <header class="major">
+                    <h2>Organização do site</h2>
+                </header>
+
+				<p>Abaixo você encontra as quatro categorias que criei aqui para organizar o material que for postando aqui.</p>
+
+                <div class="features">
+                    <article>
+                        <span class="icon">
+                            <img src="/qscience/assets/images/logos/microchip.svg"
+							data-light-src="/qscience/assets/images/logos/microchip.svg"
+							data-dark-src="/qscience/assets/images/logos/microchip_dark.svg"
+							alt="Ícone 1" />
+                        </span>
+                        <div class="content">
+                            <h3>Pesquisa</h3>
+                            <p>Esta seção agrupa todo o conteúdo relacionado à minha trajetória acadêmica em pesquisa científica.</p>
+                        </div>
+                    </article>
+                    <article>
+                        <span class="icon">
+							<img  src="/qscience/assets/images/logos/plane.svg" alt="Ícone de Extensão"
+								data-light-src="/qscience/assets/images/logos/plane.svg"
+								data-dark-src="/qscience/assets/images/logos/plane_dark.svg"
+								style="width: 65px; height: 65px;">
+                        </span>
+                        <div class="content">
+                            <h3>Extensão</h3>
+                            <p>Aqui organizo minhas atividades de extensão universitária: resumos, slides, listas de exercícios, etc.</p>
+                        </div>
+                    </article>
+
+					<article>
+                        <span class="icon">
+                            <img src="/qscience/assets/images/logos/book.svg" alt="Ícone 2"
+								data-light-src="/qscience/assets/images/logos/book.svg"
+								data-dark-src="/qscience/assets/images/logos/book_dark.svg"
+								style="width: 70px; height: 70px;">
+                        </span>
+                        <div class="content">
+                            <h3>Estudos</h3>
+                            <p>Aqui organizo toda minha produção tecnico-intelectual relacionada aos estudos e material didático/acadêmico.</p>
+                        </div>
+                    </article>
+
+					<article>
+                        <span class="icon">
+                            <img  src="/qscience/assets/images/logos/share.svg" alt="Ícone de Extensão"
+										data-light-src="/qscience/assets/images/logos/share.svg"
+										data-dark-src="/qscience/assets/images/logos/share_dark.svg"
+										style="width: 65px; height: 65px;">
+                        </span>
+                        <div class="content">
+                            <h3>Meus Textos</h3>
+                            <p>Esta seção expõe minha produção intelectual com mais liberdade. Reúne meus escritos autorais que eu acho interessante compartilhar.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 03. Breve Bio -->
+            <section>
+					<header class="major">
+						<h2>Quem sou eu</h2>
+					</header>
+						
+					<div class="box" style="display: flex; flex-wrap: wrap; gap: 2em; align-items: flex-start; width: 100%; max-width: 900px; margin: 0 auto; border-left: 4px solid var(--border-header); padding: 1.5em; overflow: hidden; justify-content: center;">
+						<div style="flex: 1 1 60%; min-width: 200px; word-break: break-word; overflow-wrap: break-word;">
+							<p style="margin-top: 0;">
+								Me chamo Willian Bonner (<strong>"Jimi"</strong>), tenho 29 anos e sou de Aracaju-SE. Sou bacharel em Física pela UFS e mestrando pela UFPE.
+							</p>
+							<p>
+								Sempre me interessei por divulgação científica. No entanto, não gosto de gravar vídeos nem escrever posts gigantes que serão soterrados pelos algoritmos bisonhos das redes sociais, que, para piorar, ainda não têm suporte para LaTeX.
+							</p>
+							<p>
+								Então, depois de anos, coloquei meu plano em ação e criei este site.
+							</p>
+						</div>
+						<div style="flex: 0 0 250px; max-width: 100%;">
+							<img src="/qscience/assets/images/posts/br/eu.png" alt="Imagem estilizada de Willian Bonner (autor do site)." 
+							style="max-width: 100%; height: auto; box-shadow: 0 0 10px rgba(0,0,0,0.6); justify-content: right;" />
+						</div>
+					</div>
+				</section>
+
+            <!-- Footer -->
+            <footer id="footer" style="display: flex; justify-content: center; font-size: 0.8em;">
+                <p class="copyright">&copy; 2026 Jimi.7z. Todos os direitos reservados.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Scripts (Vanilla JS) -->
+    <script src="/qscience/assets/codes/js/sidebar.js"></script>
+    <script src="/qscience/assets/codes/js/ui.js"></script>
+    <script src="/qscience/assets/codes/js/gaveta.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+/*
+Criado em: 25/07/2026
+Última atualização: 19/12/2026
+Autor: Jimi
+Código: theme.css - Fontes e variáveis de tema (Principal: Escuro | Alternativo: .light-mode)
+Versão: 3.1
+*/
+
+/* ======================================================================= */
+/* FONTES                                                                  */
+/* ======================================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+
+@font-face {
+  font-family: "MinhaFonte";
+  src: url("/qscience/assets/codes/webfonts/cookie.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ======================================================================= */
+/* TEMA PRINCIPAL – MODO ESCURO (Terminal / GRUB)                          */
+/* ======================================================================= */
+
+:root {
+  /* Tipografia */
+  --font-main: "IBM Plex Mono", monospace;
+  --font-title: "IBM Plex Mono", monospace;
+  --font-code: "IBM Plex Mono", monospace;
+  --font-logo: "MinhaFonte", cursive;
+  --font-pixel: "VT323", monospace;
+
+  /* Raio de borda (estética reta de terminal) */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  /* Fundos principais */
+  --bg-body: #000000;
+  --bg-color: #000000;
+  --bg-sidebar: #050505;
+  --bg-header: #000000;
+
+  /* Fundos secundários */
+  --bg-box: #080808;
+  --bg-boxer: #080808;
+  --bg-box-white: #0c0c0c;
+  --bg-drawer: #080808;
+  --bg-code: #0d0d0d;
+  --bg-input: #080808;
+  --bg-table-zebra: rgba(255, 255, 255, 0.04);
+  --bg-dropdown: rgba(5, 5, 5, 0.96);
+  --bg-highlight-sidebar: #111111;
+  --bg-hover-sidebar: #141414;
+  --bg-active-sidebar: #1a1a1a;
+  --bg-toggle: #111111;
+  --bg-drawer-button: #141414;
+  --bg-slider: #111111;
+  --bg-grade: #080808;
+  --bg-tag-green: #1f5c1f;
+
+  /* Textos principais */
+  --text-body: #cccccc;
+  --text-color: #cccccc;
+  --text-title: #f0f0f0;
+  --text-wp: #000000;
+  --text-botton: #e6e6e6;
+  --text-link: #7ae07a;
+  --text-menu: #e0e0e0;
+  --text-menu-level2: #b0b0b0;
+  --text-menu-level3: #888888;
+  --text-input: #e6e6e6;
+  --text-black: #ffffff;
+
+  /* Textos secundários */
+  --text-muted: #7a7a7a;
+  --text-caption: #999999;
+  --text-icon-toggle: #cccccc;
+  --text-opener: #cccccc;
+  --text-placeholder: #666666;
+
+  /* Cor principal (Verde GRUB / Terminal) */
+  --color-primary: #7ae07a;
+  --color-primary-hover: #9bf09b;
+  --color-primary-active: #57c457;
+  --color-primary-dark: #4ca84c;
+  --color-primary-text: #000000;
+  --color-red: #ff4d4d;
+  --color-sec-hover: #9bf09b;
+  --color-active: #1f1f1f;
+  --color-saberse: #7ae07a;
+  --color-marcador: #121212;
+  --color-marc-letra: #7ae07a;
+
+  /* Bordas e divisores */
+  --border-color: #555555;
+  --border-menu: rgba(255, 255, 255, 0.14);
+  --border-header: #ffffff;
+  --border-light: #444444;
+  --border-light-b: #cccccc;
+  --border-toggle-mobile: #444444;
+
+  /* Ícones e estados */
+  --icon-color: #b0b0b0;
+  --icon-opener: #cccccc;
+  --icon-features: #7ae07a;
+  --icon-contact-svg: #7ae07a;
+  --buton-active: rgba(122, 224, 122, 0.2);
+
+  /* Sombras */
+  --shadow-sidebar: none;
+  --shadow-dropdown: 0 2px 0 rgba(122, 224, 122, 0.25);
+  --shadow-tooltip: 0 2px 0 rgba(0, 0, 0, 0.6);
+  --shadow-toggle: none;
+  --shadow-box: none;
+  --color-sombra: rgba(122, 224, 122, 0.25);
+}
+
+/* ======================================================================= */
+/* TEMA ALTERNATIVO – MODO CLARO (ativado por .light-mode no <body>)       */
+/* ======================================================================= */
+
+.light-mode {
+  /* Fundos principais */
+  --bg-body: #f4f4f2;
+  --bg-color: #f4f4f2;
+  --bg-sidebar: #eaeae6;
+  --bg-header: #f4f4f2;
+
+  /* Fundos secundários */
+  --bg-box: #eaeae6;
+  --bg-boxer: #eaeae6;
+  --bg-box-white: #ffffff;
+  --bg-drawer: #ffffff;
+  --bg-code: #e6e6e2;
+  --bg-input: #ffffff;
+  --bg-table-zebra: rgba(0, 0, 0, 0.04);
+  --bg-dropdown: rgba(244, 244, 242, 0.96);
+  --bg-highlight-sidebar: #dfdfd9;
+  --bg-hover-sidebar: #dfdfd9;
+  --bg-active-sidebar: #d4d4cc;
+  --bg-toggle: #e2e2dc;
+  --bg-drawer-button: #e2e2dc;
+  --bg-slider: #e2e2dc;
+  --bg-grade: #eaeae6;
+  --bg-tag-green: #1b7a1b;
+
+  /* Textos principais */
+  --text-body: #1f2326;
+  --text-color: #1f2326;
+  --text-title: #000000;
+  --text-wp: #ffffff;
+  --text-botton: #111111;
+  --text-link: #146b14;
+  --text-menu: #1f2326;
+  --text-menu-level2: #44484c;
+  --text-menu-level3: #666a6e;
+  --text-input: #1f2326;
+  --text-black: #000000;
+
+  /* Textos secundários */
+  --text-muted: #5c6166;
+  --text-caption: #555555;
+  --text-icon-toggle: #222222;
+  --text-opener: #222222;
+  --text-placeholder: #777777;
+
+  /* Cor principal (Verde Terminal adaptado para fundo claro) */
+  --color-primary: #1b7a1b;
+  --color-primary-hover: #145c14;
+  --color-primary-active: #0e440e;
+  --color-primary-dark: #0e440e;
+  --color-primary-text: #ffffff;
+  --color-red: #b30000;
+  --color-sec-hover: #145c14;
+  --color-active: #d4d4cc;
+  --color-saberse: #146b14;
+  --color-marcador: #dfdfd9;
+  --color-marc-letra: #000000;
+
+  /* Bordas e divisores */
+  --border-color: #222222;
+  --border-menu: rgba(0, 0, 0, 0.18);
+  --border-header: #1b7a1b;
+  --border-light: #999999;
+  --border-light-b: #000000;
+  --border-toggle-mobile: #999999;
+
+  /* Ícones e estados */
+  --icon-color: #333333;
+  --icon-opener: #111111;
+  --icon-features: #1b7a1b;
+  --icon-contact-svg: #1b7a1b;
+  --buton-active: #d4d4cc;
+
+  /* Sombras */
+  --shadow-sidebar: none;
+  --shadow-dropdown: 0 2px 0 rgba(0, 0, 0, 0.15);
+  --shadow-tooltip: 0 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-toggle: none;
+  --shadow-box: none;
+  --color-sombra: rgba(0, 0, 0, 0.2);
+}

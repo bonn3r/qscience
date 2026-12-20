@@ -1,0 +1,1020 @@
+/*
+Criado em: 29/06/2026
+Última atualização: 19/12/2026
+Autor: Jimi
+Código: layout.css - Estrutura principal (#main, #header, #banner, #footer, #sidebar, #menu e controles flutuantes)
+Versão: 3.1 (consolidado + #topbtn alinhado no header sem caixa e sem recorte no hover)
+*/
+
+/* ======================================================================= */
+/* MAIN                                                                    */
+/* ======================================================================= */
+
+#main {
+  flex-grow: 1;
+  flex-shrink: 1;
+  width: 100%;
+}
+
+#main > .inner {
+  padding: 1em 6em 0.1em 6em;
+  margin: 0 auto;
+  max-width: 70%;
+}
+
+#main > .inner > section {
+  padding: 6em 0 4em 0;
+  border-top: 1px solid var(--border-color);
+}
+
+#main > .inner > section:first-of-type {
+  border-top: 0 !important;
+}
+
+/* ======================================================================= */
+/* HEADER                                                                  */
+/* ======================================================================= */
+
+#header {
+  display: flex;
+  align-items: center;
+  background: var(--bg-header);
+  border-bottom: 2px solid var(--border-header);
+  z-index: 1000;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+#header > * {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+#header .logo {
+  border-bottom: 0;
+  color: var(--text-title);
+  font-family: var(--font-title);
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.header-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1;
+  margin-left: auto;
+}
+
+#header .logo a {
+  display: inline-flex;
+  align-items: center;
+  border-bottom: none;
+  color: var(--text-title);
+}
+
+#header .logo img {
+  display: block;
+  height: 4em;
+  width: auto;
+  margin-right: 0.8em;
+  transition: transform 0.2s ease;
+}
+
+#header .logo a:hover img {
+  transform: scale(1.08);
+}
+
+/* ======================================================================= */
+/* ÍCONES DO HEADER E BOTÃO VOLTAR AO TOPO (#topbtn)                       */
+/* ======================================================================= */
+
+#header .icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1em;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+#header .icons li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+
+#header .icons li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+#header .icons li a img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Botão Voltar ao Topo (#topbtn) – apenas ícone, alinhado e sem corte no hover */
+#topbtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 2px;
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+  overflow: visible;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.2s ease;
+}
+
+#topbtn.visivel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#topbtn:hover {
+  background: transparent;
+  border: none;
+  transform: scale(1.15);
+}
+
+#topbtn:active {
+  background: transparent;
+  transform: scale(0.95);
+}
+
+#topbtn img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Desktop (> 736px) – Header fixo centralizado */
+@media screen and (min-width: 737px) {
+  #header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 70%;
+    margin: 0 auto;
+    padding: 1em 2em;
+  }
+
+  #main > .inner {
+    padding-top: 4em;
+  }
+}
+
+/* Telas intermediárias (737px até 1680px) */
+@media screen and (max-width: 1680px) and (min-width: 737px) {
+  #header {
+    max-width: 100%;
+  }
+
+  #main > .inner {
+    padding-top: 4.5em;
+  }
+}
+
+/* Mobile (<= 736px) – Header sticky */
+@media screen and (max-width: 736px) {
+  #header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 1.5em 0;
+    margin: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: visible !important;
+  }
+
+  #header .logo {
+    font-size: 1.2em;
+    margin: 0;
+    padding: 0.5em 1em;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  #header .icons {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8em;
+    margin-top: 0.75em;
+    padding: 0.4em;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible !important;
+  }
+
+  #header .icons li a img,
+  #topbtn img {
+    width: 22px;
+    height: 22px;
+  }
+
+  #topbtn {
+    width: 26px;
+    height: 26px;
+  }
+
+  #main > .inner {
+    padding: 1em 2em 0.1em 2em;
+    max-width: 90%;
+  }
+
+  #main > .inner > section {
+    padding: 3em 1em 1em 1em;
+  }
+}
+
+/* ======================================================================= */
+/* SIDEBAR – FIXA EM TODOS OS TAMANHOS                                     */
+/* ======================================================================= */
+
+#sidebar {
+  flex-grow: 0;
+  flex-shrink: 0;
+  transition: left 0.4s ease, background-color 0.25s ease, border-color 0.25s ease;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  font-size: 0.9em;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 26em;
+  z-index: 10000;
+  box-shadow: var(--shadow-sidebar);
+}
+
+#sidebar.inactive {
+  left: -26em;
+  border-right-color: transparent;
+}
+
+#sidebar > .inner {
+  -webkit-overflow-scrolling: touch;
+  padding: 2.2em;
+  position: relative;
+  width: 26em;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#sidebar > .inner:after {
+  content: "";
+  display: block;
+  height: 4em;
+  width: 100%;
+}
+
+#sidebar > .inner > * {
+  border-bottom: 1px solid var(--border-color);
+  margin: 0 0 3em 0;
+  padding: 0 0 3em 0;
+}
+
+#sidebar > .inner > * > :last-child {
+  margin-bottom: 0;
+}
+
+#sidebar > .inner > *:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+#sidebar > .inner > .alt {
+  background-color: var(--bg-highlight-sidebar);
+  border-bottom: 1px solid var(--border-color);
+  margin: -2.2em 0 3.5em -2.2em;
+  padding: 2.2em;
+  width: calc(100% + 4.4em);
+}
+
+/* Toggle (Hambúrguer / X) na borda direita da sidebar */
+/*#sidebar .toggle {
+  text-decoration: none;
+  border-bottom: none;
+  transition: left 0.4s ease, background-color 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  background: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-none);
+  outline: 0;
+  overflow: hidden;
+  position: absolute;
+  text-align: center;
+  text-indent: -12em;
+  white-space: nowrap;
+  top: 1em;
+  left: calc(100% + 1em);
+  z-index: 10001;
+}
+
+#sidebar .toggle:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+#sidebar .toggle:before {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  text-transform: none !important;
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  content: "\f0c9";
+  font-size: 1rem;
+  height: inherit;
+  left: 0;
+  line-height: inherit;
+  position: absolute;
+  text-indent: 0;
+  top: 0;
+  width: inherit;
+  color: var(--text-icon-toggle);
+  transition: color 0.2s ease;
+}
+
+#sidebar .toggle:hover:before {
+  color: var(--color-primary-text);
+}
+
+#sidebar:not(.inactive) .toggle:before {
+  content: "\f00d";
+}
+*/
+
+/* Toggle (Menu) na borda direita da sidebar – usando imagem */
+#sidebar .toggle {
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  transition: left 0.4s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  outline: 0;
+  overflow: visible;
+  position: absolute;
+  top: 1em;
+  left: calc(100% + 1em);
+  z-index: 10001;
+}
+
+#sidebar .toggle:hover {
+  background: transparent;
+  border: none;
+}
+
+#sidebar .toggle img {
+  display: block;
+  width: 30px; /* ajuste o tamanho do ícone aqui */
+  height: 30px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+#sidebar .toggle:hover img {
+  transform: scale(1.16);
+}
+
+#sidebar .toggle:active img {
+  transform: scale(0.95);
+}
+
+/* Busca dentro da sidebar */
+#search form {
+  text-decoration: none;
+  position: relative;
+}
+
+#search form:before {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  text-transform: none !important;
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  transform: scaleX(-1);
+  color: var(--text-muted);
+  content: "\f002";
+  cursor: default;
+  display: block;
+  font-size: 1.25em;
+  height: 2.2em;
+  line-height: 2.2em;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  top: 0;
+  width: 2.2em;
+}
+
+#search form input[type="text"] {
+  padding-right: 2.75em;
+}
+
+@media screen and (max-width: 736px) {
+  #sidebar {
+    width: 22em;
+  }
+
+  #sidebar.inactive {
+    left: -22em;
+  }
+
+  #sidebar > .inner {
+    width: 22em;
+  }
+}
+
+/* ======================================================================= */
+/* MENU LATERAL (#menu)                                                    */
+/* ======================================================================= */
+
+#menu {
+  max-height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+#menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+#menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#menu::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+}
+
+#menu::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-dark);
+}
+
+#menu ul {
+  user-select: none;
+  color: var(--text-menu);
+  font-family: var(--font-main);
+  letter-spacing: 0.04em;
+  list-style: none;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+/* Nível 1 – Itens principais */
+#menu ul a,
+#menu ul span {
+  border-bottom: 0;
+  color: inherit;
+  cursor: pointer;
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 0.55em 2em 0.55em 0.4em;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#menu ul a:hover,
+#menu ul span:hover {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text) !important;
+}
+
+/* Opener (seta) */
+#menu ul a.opener,
+#menu ul span.opener {
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  font-family: var(--font-code);
+}
+
+#menu ul a.opener:before,
+#menu ul span.opener:before {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+  text-transform: none !important;
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  transition: color 0.2s ease, transform 0.2s ease;
+  color: var(--text-opener);
+  content: "\f078";
+  position: absolute;
+  right: 0.6em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95em;
+}
+
+#menu ul a.opener:hover:before,
+#menu ul span.opener:hover:before {
+  color: var(--color-primary-text);
+}
+
+#menu ul a.opener.active:before,
+#menu ul span.opener.active:before {
+  transform: rotate(-180deg) translateY(50%);
+}
+
+/* Estrutura dos níveis */
+#menu > ul > li {
+  border-top: 1px solid var(--border-menu);
+  margin: 0.4em 0 0 0;
+  padding: 0.4em 0 0 0;
+}
+
+#menu > ul > li:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+#menu ul ul {
+  display: none;
+}
+
+#menu ul .opener.active + ul {
+  display: block;
+}
+
+/* Nível 2 – Submenus */
+#menu > ul > li > ul {
+  color: var(--text-menu-level2);
+  margin: 0.4em 0 1em 0;
+  padding-left: 1em;
+}
+
+#menu > ul > li > ul > li {
+  margin: 0.125em 0 0 0;
+  padding: 0.125em 0 0 0;
+}
+
+#menu > ul > li > ul a,
+#menu > ul > li > ul span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: none;
+  padding: 0.45em 2em 0.45em 0.4em;
+}
+
+/* Nível 3 – Sub-submenus */
+#menu ul ul ul a,
+#menu ul ul ul span {
+  color: var(--text-menu-level3);
+  font-size: 0.75rem;
+  font-weight: 400;
+  padding-left: 1.2em;
+  padding-right: 2em;
+  text-transform: none;
+}
+
+#menu ul ul .opener,
+#menu ul ul ul .opener {
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+/* Estado ativo (página atual) */
+#menu .active-link,
+#menu .active-menu-item > a,
+#menu .active-parent > a {
+  font-weight: 700 !important;
+  color: var(--color-primary) !important;
+}
+
+#menu .active-link:hover,
+#menu .active-menu-item > a:hover,
+#menu .active-parent > a:hover {
+  color: var(--color-primary-text) !important;
+}
+
+#menu .opener.active {
+  font-weight: 700;
+}
+
+/* ======================================================================= */
+/* CONTROLES FLUTUANTES (Idioma, Tema e Índice / TOC)                      */
+/* ======================================================================= */
+
+.lang-dropdown {
+  position: fixed;
+  top: 1.2em;
+  right: 1.5em;
+  z-index: 1001;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  background: transparent;
+  justify-items: end;
+}
+
+.lang-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.lang-dropdown-btn,
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-dropdown);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-none);
+  padding: 4px 8px;
+  width: 46px;
+  max-width: 46px;
+  height: 30px;
+  cursor: pointer;
+  box-shadow: var(--shadow-toggle);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-dropdown-btn:hover,
+.theme-toggle:hover {
+  background: var(--bg-highlight-sidebar);
+  border-color: var(--color-primary);
+}
+
+.lang-dropdown-btn img {
+  display: block;
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+}
+
+.theme-toggle .theme-img {
+  width: 18px;
+  height: 18px;
+  display: block;
+  object-fit: contain;
+}
+
+/* Gaveta de idiomas */
+.lang-dropdown-menu {
+  position: relative;
+  z-index: 1002;
+  background: var(--bg-dropdown);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-dropdown);
+  padding: 0;
+  max-width: 260px;
+  max-height: 0;
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  border: none;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.lang-dropdown-menu.show {
+  max-height: 200px;
+  padding: 6px 0;
+  border: 1px solid var(--border-color);
+}
+
+.lang-dropdown-menu li {
+  border-bottom: none !important;
+  list-style: none !important;
+}
+
+.lang-dropdown-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  text-decoration: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  color: var(--text-body);
+  font-size: 0.85em;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-dropdown-menu li a:hover {
+  background: var(--color-primary);
+  color: var(--color-primary-text) !important;
+}
+
+.lang-dropdown-menu li a.active-lang {
+  background: var(--color-active);
+  font-weight: 600;
+}
+
+.lang-dropdown-menu li a img {
+  width: 22px;
+  height: 14px;
+}
+
+/* Botão Índice (#toc-toggle) */
+#toc-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  background: var(--bg-dropdown);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-none);
+  padding: 4px 8px;
+  width: 100px;
+  max-width: 100px;
+  height: 30px;
+  cursor: pointer;
+  color: var(--text-body);
+  font-family: var(--font-code);
+  font-weight: 400;
+  font-size: 0.8em;
+  justify-self: end;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#toc-toggle:hover {
+  background: var(--bg-highlight-sidebar);
+  border-color: var(--color-primary);
+}
+
+#toc-toggle img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  margin-left: 4px;
+}
+
+#toc-toggle .toc-btn-text {
+  display: inline;
+}
+
+/* Painel do Índice (#toc-panel) */
+#toc-panel {
+  z-index: 1002;
+  background: var(--bg-dropdown);
+  border: none;
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-dropdown);
+  padding: 0;
+  min-width: 200px;
+  max-width: 280px;
+  max-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  pointer-events: none;
+  justify-self: end;
+}
+
+#toc-panel.open {
+  max-height: 60vh;
+  padding: 0.5em 0;
+  pointer-events: auto;
+  border: 1px solid var(--border-color);
+}
+
+#toc-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#toc-panel ul li {
+  margin: 0;
+  padding: 0;
+}
+
+#toc-panel ul li a {
+  display: block;
+  padding: 0.45em 1.1em;
+  color: var(--text-body);
+  text-decoration: none;
+  border-bottom: none;
+  font-size: 0.85em;
+  font-family: var(--font-code);
+  border-left: 3px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#toc-panel ul li a:hover {
+  background: var(--color-primary);
+  color: var(--color-primary-text) !important;
+  border-left-color: var(--color-primary);
+}
+
+#toc-panel ul li a.active {
+  background: var(--bg-active-sidebar);
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+  font-weight: 600;
+}
+
+#toc-panel ul ul {
+  padding-left: 1em;
+}
+
+#toc-panel ul ul li a {
+  font-size: 0.8em;
+  padding-left: 1.6em;
+}
+
+#toc-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+#toc-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#toc-panel::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+
+/* Responsivo dos controles flutuantes (< 1024px) */
+@media screen and (max-width: 1024px) {
+  .lang-dropdown {
+    gap: 6px;
+    top: 0.8em;
+    right: 1em;
+  }
+
+  .lang-top {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .lang-dropdown-btn,
+  .theme-toggle,
+  #toc-toggle {
+    width: 32px;
+    height: 28px;
+    padding: 4px;
+  }
+
+  .lang-dropdown-btn img {
+    width: 20px;
+    height: 14px;
+  }
+
+  .theme-toggle .theme-img,
+  #toc-toggle img {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+
+  #toc-toggle {
+    font-size: 0;
+  }
+
+  #toc-toggle .toc-btn-text {
+    display: none;
+  }
+
+  #toc-panel {
+    min-width: 170px;
+    max-width: 230px;
+  }
+}
+
+/* ======================================================================= */
+/* BANNER, FOOTER E AJUSTES DE SEÇÃO                                       */
+/* ======================================================================= */
+
+#banner {
+  padding: 5em 0 4em 0;
+  display: flex;
+}
+
+#banner h1 {
+  margin-top: -0.125em;
+}
+
+#banner .content {
+  flex-grow: 1;
+  flex-shrink: 1;
+  width: 50%;
+}
+
+#banner .image {
+  flex-grow: 0;
+  flex-shrink: 0;
+  display: block;
+  margin: 0 0 2em 4em;
+  width: 50%;
+}
+
+#banner .image img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media screen and (orientation: portrait) {
+  #banner {
+    flex-direction: column-reverse;
+  }
+
+  #banner h1 br {
+    display: none;
+  }
+
+  #banner .content,
+  #banner .image {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  #banner .image {
+    margin: 0 0 3em 0;
+    height: 25em;
+    max-height: 50vh;
+    min-height: 18em;
+  }
+}
+
+@media screen and (orientation: portrait) and (max-width: 480px) {
+  #banner .image {
+    max-height: 35vh;
+  }
+}
+
+#footer .copyright {
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+#footer .copyright a {
+  color: inherit;
+}
+
+@media screen and (max-width: 980px) {
+  .bio-row {
+    max-width: 90%;
+    display: flex;
+    align-items: center;
+    flex-direction: column-reverse;
+  }
+}

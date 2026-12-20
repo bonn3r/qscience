@@ -1,0 +1,335 @@
+/*
+Criado em: 25/07/2026
+Última atualização: 19/12/2026
+Autor: Jimi
+Código: base.css - Reset, tipografia, elementos globais e utilitários de texto
+Versão: 3.0 (absorve reset.css + utilitários de texto de utilities.css)
+*/
+
+/* ======================================================================= */
+/* RESET                                                                   */
+/* ======================================================================= */
+
+html, body, div, span, applet, object,
+iframe, h1, h2, h3, h4, h5, h6, p, blockquote,
+pre, a, abbr, acronym, address, big, cite,
+code, del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var, b,
+u, i, center, dl, dt, dd, ol, ul, li, fieldset,
+form, label, legend, table, caption, tbody,
+tfoot, thead, tr, th, td, article, aside,
+canvas, details, embed, figure, figcaption,
+footer, header, hgroup, menu, nav, output, ruby,
+section, summary, time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+mark {
+  background-color: transparent;
+  color: inherit;
+}
+
+input::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+input, select, textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ======================================================================= */
+/* CONFIGURAÇÃO BÁSICA                                                     */
+/* ======================================================================= */
+
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.7em;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+@media screen and (max-width: 480px) {
+  html,
+  body {
+    min-width: 320px;
+  }
+}
+
+body {
+  background: var(--bg-body);
+  color: var(--text-body);
+  -webkit-text-size-adjust: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+body.is-preload *,
+body.is-preload *:before,
+body.is-preload *:after,
+body.is-resizing *,
+body.is-resizing *:before,
+body.is-resizing *:after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ======================================================================= */
+/* TIPOGRAFIA                                                              */
+/* ======================================================================= */
+
+body,
+input,
+select,
+textarea {
+  color: var(--text-body);
+  font-family: var(--font-main);
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+@media screen and (max-width: 1680px) {
+  body,
+  input,
+  select,
+  textarea {
+    font-size: 11pt;
+  }
+}
+
+@media screen and (max-width: 1280px) {
+  body,
+  input,
+  select,
+  textarea {
+    font-size: 10pt;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  body,
+  input,
+  select,
+  textarea {
+    font-size: 9pt;
+  }
+}
+
+a {
+  color: var(--color-saberse);
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  transition: color 0.2s ease-in-out, border-bottom-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--color-primary-hover) !important;
+  border-bottom-color: var(--color-primary);
+}
+
+a:hover strong {
+  color: inherit;
+}
+
+strong,
+b {
+  color: var(--text-title);
+  font-weight: 600;
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+p {
+  margin: 0 0 1.75em 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-title);
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 1em 0;
+}
+
+h1 a,
+h2 a,
+h3 a,
+h4 a,
+h5 a,
+h6 a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+h1 {
+  font-size: 3.2em;
+  margin: 0 0 0.5em 0;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.7em;
+}
+
+h3 {
+  font-size: 1.25em;
+}
+
+h4 {
+  font-size: 1.1em;
+}
+
+h5 {
+  font-size: 0.9em;
+}
+
+h6 {
+  font-size: 0.75em;
+}
+
+@media screen and (max-width: 1680px) {
+  h1 {
+    font-size: 2.8em;
+  }
+}
+
+@media screen and (max-width: 980px) {
+  h1 {
+    font-size: 2.4em;
+  }
+}
+
+@media screen and (max-width: 736px) {
+  h1 {
+    font-size: 1.9em;
+    line-height: 1.35;
+  }
+  h2 {
+    font-size: 1.45em;
+  }
+}
+
+sub {
+  font-size: 0.8em;
+  position: relative;
+  top: 0.5em;
+}
+
+sup {
+  font-size: 0.8em;
+  position: relative;
+  top: -0.5em;
+}
+
+/* ======================================================================= */
+/* CITAÇÕES, CÓDIGO E DIVISORES                                            */
+/* ======================================================================= */
+
+blockquote {
+  background: var(--bg-box);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-none);
+  font-family: var(--font-code);
+  text-align: justify;
+  margin: 0 0 1.75em 0;
+  padding: 0.75em 1.25em;
+}
+
+code {
+  background: var(--bg-code);
+  border-radius: var(--radius-none);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-code);
+  font-size: 0.92em;
+  padding: 0.15em 0.45em;
+}
+
+pre {
+  -webkit-overflow-scrolling: touch;
+  font-family: var(--font-code);
+  font-size: 0.9em;
+  margin: 0 0 1.5em 0;
+}
+
+pre code {
+  display: block;
+  line-height: 1.7;
+  padding: 1em 1.25em;
+  overflow-x: auto;
+}
+
+hr {
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  margin: 2em 0;
+}
+
+hr.major {
+  margin: 3em 0;
+}
+
+/* ======================================================================= */
+/* UTILITÁRIOS DE TEXTO                                                    */
+/* ======================================================================= */
+
+.align-left {
+  text-align: left;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.align-right {
+  text-align: right;
+}
+
+.paragrafo {
+  text-indent: 2em;
+  text-align: justify;
+}

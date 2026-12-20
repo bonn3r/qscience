@@ -1,0 +1,121 @@
+body {
+    background-color: #000000;
+    color: #b8b8b8;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    line-height: 1.45;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#bios-screen {
+    min-height: 100vh;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 1. Cabeçalho */
+#bios-header {
+    margin-bottom: 1.5rem;
+}
+
+.bios-title-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.bios-icon {
+    color: #5577ff;
+    font-weight: 600;
+}
+
+.bios-chipset {
+    color: #d4d4d4;
+}
+
+/* 2. Informações do sistema */
+#system-info {
+    min-height: 140px;
+    margin-bottom: 1rem;
+}
+
+.sys-line {
+    white-space: pre-wrap;
+    margin-bottom: 0.25rem;
+}
+
+/* 3. Logo central carregando em etapas */
+#logo-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
+}
+
+.logo-reveal-box {
+    width: 220px;
+    overflow: hidden;
+}
+
+#boot-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    clip-path: inset(0 0 100% 0);
+}
+
+#boot-logo.loading {
+    animation: retroLoad 3.2s steps(16, end) forwards;
+}
+
+@keyframes retroLoad {
+    from { clip-path: inset(0 0 100% 0); }
+    to   { clip-path: inset(0 0 0% 0); }
+}
+
+/* 4. Contador e rodapé */
+#bios-footer {
+    margin-top: 1.5rem;
+}
+
+#redirect-msg {
+    text-align: center;
+    color: #ece7dc;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+.cursor {
+    animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.bios-bottom-bar {
+    font-size: 0.92rem;
+    color: #9e9e9e;
+}
+
+.bios-bottom-bar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.bios-bottom-bar a:hover {
+    text-decoration: underline;
+}

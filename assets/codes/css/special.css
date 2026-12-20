@@ -1,0 +1,376 @@
+/*
+Criado em: 24/09/2026
+Última atualização: 19/12/2026
+Autor: Jimi
+Código: special.css - Estilos para páginas interativas (ex.: Oscilador Harmônico Quântico)
+Versão: 2.0
+*/
+
+/* ======================================================================= */
+/* GRADE PRINCIPAL: PAINEL DE CONTROLES + GRÁFICOS                         */
+/* ======================================================================= */
+
+#main .inner > section main {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  gap: 1.5em;
+  align-items: start;
+  margin-top: 1.5em;
+}
+
+#main .inner > section aside {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-none);
+  padding: 1.2em 1.1em;
+  box-shadow: var(--shadow-sidebar);
+  min-width: 0;
+}
+
+#main .inner > section .plots {
+  padding: 0.5em 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ======================================================================= */
+/* FORMULÁRIOS E CONTROLES                                                 */
+/* ======================================================================= */
+
+#main .inner > section fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-none);
+  margin: 0 0 1.2em 0;
+  padding: 1em 1.1em;
+  background: var(--bg-box-white);
+  min-width: 0;
+}
+
+#main .inner > section aside fieldset {
+  padding: 0.8em 0.9em;
+  margin-bottom: 1em;
+}
+
+#main .inner > section legend {
+  font-family: var(--font-main);
+  font-size: 0.72em;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#main .inner > section label {
+  display: block;
+  font-family: var(--font-main);
+  font-size: 0.85em;
+  font-weight: 400;
+  margin: 0.8em 0 0.3em;
+  color: var(--text-body);
+}
+
+#main .inner > section aside label {
+  font-size: 0.8em;
+  margin: 0.6em 0 0.25em;
+}
+
+#main .inner > section .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* input[type="number"] */
+#main .inner > section input[type="number"] {
+  width: 90px;
+  height: auto;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-body);
+  border-radius: var(--radius-none);
+  padding: 5px 8px;
+  font-family: var(--font-main);
+  font-size: 0.88em;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+#main .inner > section aside input[type="number"] {
+  width: 70px;
+  font-size: 0.82em;
+  padding: 4px 6px;
+}
+
+/* input[type="range"] – restaura aparência nativa */
+#main .inner > section input[type="range"] {
+  width: 100%;
+  height: auto;
+  margin: 0.2em 0 0.6em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--color-primary);
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+/* select – aparência nativa */
+#main .inner > section select {
+  width: 100%;
+  height: auto;
+  background: var(--bg-input);
+  background-image: none;
+  color: var(--text-body);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-none);
+  padding: 0.55em 0.75em;
+  font-family: var(--font-main);
+  font-size: 0.88em;
+  margin-bottom: 0.8em;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+
+/* Blocos de modo (a / b / c) */
+#main .inner > section .mode-block {
+  display: none;
+}
+
+#main .inner > section .mode-block.active {
+  display: block;
+}
+
+/* ======================================================================= */
+/* CANVAS, GRÁFICOS E LEGENDAS                                             */
+/* ======================================================================= */
+
+#main .inner > section canvas {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background: var(--bg-code);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-none);
+  display: block;
+}
+
+#main .inner > section .plot-title {
+  font-family: var(--font-main);
+  font-size: 0.85em;
+  color: var(--text-muted);
+  margin: 1em 0 0.4em;
+  font-weight: 600;
+}
+
+#main .inner > section .plots .plot-title {
+  font-size: 0.8em;
+  margin: 0.6em 0 0.3em;
+}
+
+#main .inner > section .legend-line {
+  display: flex;
+  gap: 1.2em;
+  font-family: var(--font-main);
+  font-size: 0.8em;
+  color: var(--text-muted);
+  margin: 0.3em 0 0.2em;
+}
+
+#main .inner > section .plots .legend-line {
+  font-size: 0.76em;
+  gap: 1em;
+}
+
+#main .inner > section .swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+  border-radius: var(--radius-none);
+}
+
+#main .inner > section .time {
+  font-family: var(--font-main);
+  font-size: 0.88em;
+  color: var(--color-primary);
+  margin-top: 0.8em;
+  font-weight: 600;
+}
+
+#main .inner > section p.note {
+  color: var(--text-muted);
+  font-size: 0.78em;
+  line-height: 1.55;
+  margin: 0.6em 0 0;
+}
+
+#main .inner > section aside p.note {
+  font-size: 0.74em;
+}
+
+#main .inner > section .val {
+  display: inline-block;
+  min-width: 1.6em;
+}
+
+/* Contraste do MathJax no modo escuro */
+body.dark-mode #main .inner > section mjx-container {
+  color: var(--text-body) !important;
+}
+
+/* ======================================================================= */
+/* RESPONSIVO                                                              */
+/* ======================================================================= */
+
+@media screen and (max-width: 980px) {
+  #main .inner > section main {
+    grid-template-columns: 1fr;
+    gap: 1.2em;
+  }
+
+  #main .inner > section aside {
+    order: 2;
+  }
+
+  #main .inner > section .plots {
+    order: 1;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #main .inner > section main {
+    gap: 1em;
+  }
+
+  #main .inner > section aside {
+    padding: 1em 0.9em;
+  }
+}
+
+/* ======================================================================= */
+/* BOOT                                                                    */
+/* ======================================================================= */
+
+body {
+    background-color: #000000;
+    color: #b8b8b8;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    line-height: 1.45;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#bios-screen {
+    min-height: 100vh;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 1. Cabeçalho */
+#bios-header {
+    margin-bottom: 1.5rem;
+}
+
+.bios-title-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.bios-icon {
+    color: #5577ff;
+    font-weight: 600;
+}
+
+.bios-chipset {
+    color: #d4d4d4;
+}
+
+/* 2. Informações do sistema */
+#system-info {
+    min-height: 140px;
+    margin-bottom: 1rem;
+}
+
+.sys-line {
+    white-space: pre-wrap;
+    margin-bottom: 0.25rem;
+}
+
+/* 3. Logo central carregando em etapas */
+#logo-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 0;
+}
+
+.logo-reveal-box {
+    width: 220px;
+    overflow: hidden;
+}
+
+#boot-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    clip-path: inset(0 0 100% 0);
+}
+
+#boot-logo.loading {
+    animation: retroLoad 3.2s steps(16, end) forwards;
+}
+
+@keyframes retroLoad {
+    from { clip-path: inset(0 0 100% 0); }
+    to   { clip-path: inset(0 0 0% 0); }
+}
+
+/* 4. Contador e rodapé */
+#bios-footer {
+    margin-top: 1.5rem;
+}
+
+#redirect-msg {
+    text-align: center;
+    color: #ece7dc;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+.cursor {
+    animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.bios-bottom-bar {
+    font-size: 0.92rem;
+    color: #9e9e9e;
+}
+
+.bios-bottom-bar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.bios-bottom-bar a:hover {
+    text-decoration: underline;
+}

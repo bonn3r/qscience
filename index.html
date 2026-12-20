@@ -1,141 +1,309 @@
-<!--
-Criado por: Willian Bonner em 02/07/2026
-Arquivo: Exercício avaliativo de Mecânica Quântica I
-Versão: 1.2
--->
-
 <!DOCTYPE html>
+<!--
+Criado em: 20/12/2026
+Atualizado em: 20/12/2026
+Autor: Jimi
+Arquivo: index.html - Tela de boot estilo BIOS/Linux retro e redirecionamento de idioma
+Versão: 4.0
+-->
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Willian Bonner Melo | Lista IV, Problema 10</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
+    <title>Q-Science // Boot Sequence</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="icon" href="/qscience/assets/images/logos/blackcat.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/qscience/assets/codes/css/main.css" />
+
+    <style>
+        /* Estilos exclusivos da tela de boot (podem ser movidos para special.css) */
+        body.boot-screen {
+            background-color: var(--bg-body);
+            color: var(--text-body);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .bios-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bios-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .bios-title {
+            color: var(--text-title);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .bios-logs {
+            font-size: 0.85rem;
+            line-height: 1.65;
+            min-height: 11rem;
+            margin-bottom: 2rem;
+        }
+
+        .log-line {
+            margin: 0;
+            opacity: 0;
+            animation: fadeInLog 0.15s ease forwards;
+        }
+
+        .log-ok {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .log-muted {
+            color: var(--text-muted);
+        }
+
+        .boot-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: auto 0;
+            padding: 1.5rem 0;
+        }
+
+        .boot-logo {
+            height: 5.5rem;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .boot-brand {
+            font-family: var(--font-pixel, var(--font-main));
+            font-size: 1.5rem;
+            color: var(--text-title);
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+        }
+
+        .boot-progress-wrap {
+            width: 100%;
+            max-width: 320px;
+            height: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-box);
+            padding: 2px;
+            margin-bottom: 1.25rem;
+        }
+
+        .boot-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--color-primary);
+            transition: width 0.6s linear;
+        }
+
+        .boot-status {
+            font-size: 0.85rem;
+            color: var(--text-body);
+            min-height: 1.5em;
+        }
+
+        .boot-cursor {
+            display: inline-block;
+            width: 0.6em;
+            height: 1em;
+            background: var(--color-primary);
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blinkCursor 0.8s steps(1) infinite;
+        }
+
+        .boot-skip {
+            margin-top: 1.25rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .boot-skip a {
+            color: var(--color-primary);
+            margin: 0 0.4rem;
+        }
+
+        .bios-footer {
+            width: 100%;
+            max-width: 900px;
+            margin: 1.5rem auto 0 auto;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .boot-brand {
+    font-family: var(--font-pixel);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-title);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+        @keyframes fadeInLog {
+            to { opacity: 1; }
+        }
+
+        @keyframes blinkCursor {
+            50% { opacity: 0; }
+        }
+
+        @media screen and (max-width: 736px) {
+            body.boot-screen {
+                padding: 1.25rem;
+            }
+
+            .bios-header,
+            .bios-logs {
+                font-size: 0.78rem;
+            }
+        }
+    </style>
 </head>
-<body>
-<header>
-  <h1>Meu Site que não está pronto</h1>
-</header>
 
-<main>
-  <h1 class="page-title">Atividade de Teoria Quântica I</h1>
-  <p class="sub page-sub">FISI 711 - Teoria Quântica I, Lista IV, Problema 10</p>
+<body class="boot-screen">
 
-  <p style="text-indent: 1.5em;">Esse programa em HTML permite visualizar os harmônicos esféricos e comparar as densidades de probabilidade radiais dos potenciais do átomo de hidrogênio e o poço esférico infinito de raio $a$, dado por<br> $$V(r) = \left\{\begin{array}{c}0 \textrm{, se } r < a\\ \infty\textrm{, se } r \geq a\end{array}\right.\, .$$</p>
+    <main class="bios-container">
+        <!-- Cabeçalho estilo Award BIOS (sem Energy Logo) -->
+        <header class="bios-header">
+            <div class="bios-title">Q-SCIENCE MODULAR BIOS v4.0, An Open Science Initiative</div>
+            <div>Copyright (C) 2026, Jimi (bonn3r) // Theoretical Physics &amp; Data Science</div>
+            <div class="log-muted">Host: bonn3r.github.io/qscience | Kernel: Q-Linux 1.99.6-pw</div>
+        </header>
 
-  <p style="padding-top: 2em; padding-bottom: 1em;">Clique em um dos botões abaixo para selecionar o item do problema:</p>
+        <!-- Logs progressivos do sistema -->
+        <section class="bios-logs" id="biosLogs" aria-live="polite"></section>
 
-  <div class="tabs" role="tablist">
-    <button type="button" class="tab-btn active" data-target="itemA">Item (a) — Harmônicos esféricos</button>
-    <button type="button" class="tab-btn" data-target="itemB">Item (b) — Densidades radiais</button>
-  </div>
+        <!-- Logo centralizado + barra de carregamento + contagem regressiva -->
+        <section class="boot-center">
+            <img src="/qscience/assets/images/logos/whitecat.svg"
+                 alt="Logomarca Q-Science"
+                 class="boot-logo pixelated" />
+            <div class="boot-brand">Q-SCIENCE</div>
 
-  <!-- ===================== (a) harmônicos esféricos ===================== -->
-  <section id="itemA" class="tab-panel active">
-    <h2>Harmônicos esféricos $\big|\textrm{Y}_{\ell}^{m}(\theta, \phi)\big|$ na esfera unitária</h2>
+            <div class="boot-progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressWrap">
+                <div class="boot-progress-bar" id="progressBar"></div>
+            </div>
 
-    <p style="text-indent: 1.5em;">Para movimentar a esfera, arraste-a com cursor (ou dedo). Os eixos cartesianos estão representados por <span style="color: rgb(255, 0, 0)">vermelho</span> para o eixo $x$, <span style="color: rgb(18, 204, 18)">verde</span> para o eixo $y$ e <span style="color: rgb(104, 104, 255)">azul</span> para o eixo $z$.</p>
+            <div class="boot-status" id="bootStatus">
+                Initializing system...<span class="boot-cursor"></span>
+            </div>
 
-    <div class="grid2">
-      <div>
-        <canvas id="sph" width="440" height="440"></canvas>
-        <div class="cbar"><span>0</span><div id="cbgrad"></div><span id="cb1"></span></div>
-      </div>
+            <div class="boot-skip">
+                [<a href="/qscience/br/index.html">Português (BR)</a>]
+                [<a href="/qscience/en/index.html">English (EN)</a>]
+            </div>
+        </section>
+    </main>
 
-      <div class="ctrl-box">
-        <label for="lA">Número quântico $\ell =$ <b id="lAv">2</b></label>
-        <select id="lA">
-          <option value="0">0</option>
-          <option value="1">1</option>
-          <option value="2" selected>2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-        </select>
+    <footer class="bios-footer">
+        <span>DEL: Skip Boot | F8: Language Select</span>
+        <span>12/20/2026-UFPE-QSCIENCE-4.0</span>
+    </footer>
 
-        <label for="mA">Número quântico $m =$ <b id="mAv">1</b></label>
-        <select id="mA">
-          <!-- Preenchido dinamicamente pelo script.js conforme o valor de l -->
-        </select>
+    <script>
+        (function () {
+            'use strict';
 
-        <button type="button" id="resetView">Restaurar vista</button>
+            const logsContainer = document.getElementById('biosLogs');
+            const progressBar = document.getElementById('progressBar');
+            const progressWrap = document.getElementById('progressWrap');
+            const bootStatus = document.getElementById('bootStatus');
 
-        <div class="info" id="infoA" style="padding-top: 1em;"></div>
-      </div>
-    </div>
-  </section>
+            // Detecta idioma do navegador
+            const userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+            const isPortuguese = userLang.startsWith('pt');
+            const targetUrl = isPortuguese ? '/qscience/br/index.html' : '/qscience/en/index.html';
+            const langLabel = isPortuguese ? 'PT-BR (Português)' : 'EN-US (English)';
 
-  <!-- ===================== (b) densidades radiais ===================== -->
-  <section id="itemB" class="tab-panel">
-    <h2>Densidade de probabilidade radial $\textrm{P}_{nl}(r) = r^2\big|\textrm{R}_{nl}(r)\big|^2$</h2>
+            const bootSteps = [
+                { text: 'Checking Memory: 16384MB DDR4-2666 ... <span class="log-ok">OK</span>', progress: 15 },
+                { text: 'Mounting modules: theme.css, layout.css, components.css ... <span class="log-ok">OK</span>', progress: 35 },
+                { text: 'Loading Physics Engine: Page-Wootters Formalism &amp; MathJax 3 ... <span class="log-ok">OK</span>', progress: 55 },
+                { text: 'Initializing Data Science Track: Python / SQL / bonn3r ... <span class="log-ok">OK</span>', progress: 75 },
+                { text: 'Detecting browser locale: ' + langLabel + ' ... <span class="log-ok">OK</span>', progress: 90 },
+                { text: 'System ready. Preparing interface ... <span class="log-ok">DONE</span>', progress: 100 }
+            ];
 
-    <div class="ctrls">
-      <div>
-        <label for="sys">Sistema</label>
-        <select id="sys">
-          <option value="well">Poço esférico infinito (raio a)</option>
-          <option value="hyd">Átomo de hidrogênio (Z = 1)</option>
-        </select>
-      </div>
+            let stepIndex = 0;
 
-      <div>
-        <label for="nB">Número quântico $n =$ <b id="nBv">2</b></label>
-        <select id="nB">
-          <option value="1">1</option>
-          <option value="2" selected>2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-        </select>
-      </div>
+            function runBootSequence() {
+                if (stepIndex < bootSteps.length) {
+                    const step = bootSteps[stepIndex];
+                    const line = document.createElement('p');
+                    line.className = 'log-line';
+                    line.innerHTML = '&gt; ' + step.text;
+                    logsContainer.appendChild(line);
 
-      <div>
-        <label for="lB">Número quântico $\ell =$ <b id="lBv">0</b></label>
-        <select id="lB">
-          <!-- Preenchido dinamicamente pelo script.js conforme o sistema e n -->
-        </select>
-      </div>
+                    progressBar.style.width = step.progress + '%';
+                    progressWrap.setAttribute('aria-valuenow', step.progress);
 
-      <div class="cmp-wrap">
-        <button type="button" id="cmpBtn" class="cmp-toggle" aria-pressed="false">Comparar com o outro sistema</button>
-      </div>
-    </div>
+                    stepIndex++;
+                    setTimeout(runBootSequence, 650);
+                } else {
+                    startRedirectCountdown(3);
+                }
+            }
 
-    <div class="cmpgrid" id="panels">
-      <div>
-        <div class="ptitle" id="t1"></div>
-        <canvas class="plot" id="c1"></canvas>
-        <div class="info" id="i1"></div>
-      </div>
-      <div id="p2">
-        <div class="ptitle" id="t2"></div>
-        <canvas class="plot" id="c2"></canvas>
-        <div class="info" id="i2"></div>
-      </div>
-    </div>
+            function startRedirectCountdown(seconds) {
+                let remaining = seconds;
 
-    <div class="tables" id="tables"></div>
-  </section>
+                function updateCountdown() {
+                    const message = isPortuguese
+                        ? 'Redirecionando para ' + langLabel + ' em ' + remaining + 's...'
+                        : 'Redirecting to ' + langLabel + ' in ' + remaining + 's...';
 
-  <!-- ===================== discussão ===================== -->
-  <section class="disc">
-    <h2>Discussão (item b)</h2>
-    <ul>
-      <li><b>Nós radiais.</b> Poço: P<sub>nl</sub> tem <b>n − 1</b> nós em 0 &lt; r &lt; a, qualquer que seja l (o n-ésimo zero de j<sub>l</sub> é a própria parede r = a). Hidrogênio: <b>n − l − 1</b> nós.</li>
-      <li><b>Alturas dos máximos.</b> Poço com l = 0: todos os lóbulos têm a mesma altura (P = 2 sen²(nπr/a)/a). Para l &gt; 0 os lóbulos internos são um pouco menores (barreira centrífuga) e as alturas tendem a se igualar para fora. Hidrogênio: o lóbulo mais externo é o maior e os internos são bem menores; o último máximo fica perto de r ≈ n²a<sub>0</sub> (exato para l = n−1), então os máximos ficam mais baixos e largos quando n cresce.</li>
-      <li><b>Espaçamento entre nós.</b> Poço: aproximadamente uniforme (V = 0 dentro do poço; Δr ≈ πa/x<sub>nl</sub>, exatamente a/n para l = 0). Hidrogênio: cresce com r, pois E − V(r) = −1/(2n²) + 1/r diminui para fora e o comprimento de onda local aumenta; os nós se concentram perto do núcleo.</li>
-      <li><b>Degenerescência em l.</b> Hidrogênio: sim, E<sub>n</sub> = −13,6 eV/n² não depende de l (degenerescência “acidental” do potencial 1/r, ligada ao vetor de Runge–Lenz). Poço: não, E<sub>nl</sub> = x<sub>nl</sub>² ħ²/(2ma²) depende de l; só resta a degenerescência 2l + 1 em m (veja as tabelas acima).</li>
-      <li><b>Por que P<sub>nl</sub> não depende de m.</b> Em um potencial central, a equação radial contém só l(l+1)/r² (barreira centrífuga), logo R<sub>nl</sub> não depende de m; além disso ∫|Y<sub>l</sub><sup>m</sup>|² dΩ = 1 elimina a parte angular de P<sub>nl</sub>. A independência de m reflete a simetria rotacional (degenerescência 2l + 1).</li>
-    </ul>
-  </section>
-</main>
+                    bootStatus.innerHTML = message + '<span class="boot-cursor"></span>';
 
-<footer id="footer">
-  <p class="copyright">&copy;2026 Jimi.7z. All rights reserved. Created by: Willian Bonner Melo.</p>
-</footer>
+                    if (remaining <= 0) {
+                        window.location.href = targetUrl;
+                    } else {
+                        remaining--;
+                        setTimeout(updateCountdown, 1000);
+                    }
+                }
 
-<script src="script.js"></script>
+                updateCountdown();
+            }
+
+            // Atalho DEL para pular o boot imediatamente
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Delete') {
+                    window.location.href = targetUrl;
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                setTimeout(runBootSequence, 250);
+            });
+        })();
+    </script>
 </body>
 </html>
